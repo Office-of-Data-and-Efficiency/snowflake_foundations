@@ -33,58 +33,47 @@ All within the same interface.
 ## Step 1 – Navigate to Notebooks
 
 1. Hover over **Projects** in the navigation menu.  
-2. Click **Legacy Notebooks**.
+2. Click **Workspaces**.
+3. Click **+ Add New**
+4. Click **Notebook**
+5. Name the file `IRIS_<YOUR_SOUID>_NOTEBOOK.ipynb`
 
-The Legacy Notebooks home screen will display any notebooks you have access to.
+## Step 2 – Start the Notebook Session
+1. Click **Connect**
+2. Leave the service name as is and click **Create and connect**
 
----
+## Step 3 - Set the context for the notebook
+1. In Cell 1 change the type of cell from **PY** to **SQL** and type the following:
+   ```sql
+   USE ROLE DAS_SFK_IOP_TRAIN_APPLAB_USERS;
+   USE DATABASE IOP_APP_LAB_DB;
+   USE SCHEMA IRIS;
+   USE WAREHOUSE AD_HOC_WH_TRAIN;
+   ```
 
-## Step 2 – Create a New Legacy Notebook
-
-1. Click **+ Legacy Notebook**.  
-2. Set the Notebook name to match your dataset using:
-
-   `IRIS_<YOUR_SOUID>_NOTEBOOK`
-
-3. Select the following:
-
-   - **Database:** `IOP_APP_LAB`
-   - **Schema:** `IRIS`
-   - **Runtime version:** `Snowflake Warehouse Runtime 2.0`
-   - **Query Warehouse:** `AD_HOC_WH_TRAIN`
-   - **Notebook Warehouse:** `AD_HOC_WH_TRAIN`
-
-4. Click **Create**.
-
-The notebook will be auto-generated with example content.
+2. In `Add Name...` type **Set Session Context**
+3. Click the ▶ button to execute the cell.
 
 ---
 
-## Step 3 – Start the Notebook Session
+## Step 4 – Add Python cell
 
-1. Click **Start** to begin the notebook session.
-2. Wait for the session to initialize.
+1. In `Add Name...` type **Get Session Context**
+2. Click **+ Python** to add a new cell
+3. Modify **Cell 2** to the following:
 
-> The session must be running before executing any cells.
-
----
-
-## Step 4 – Update Cell 1 (Python)
-
-Modify **Cell 1** to the following:
-
-```python
-from snowflake.snowpark.context import get_active_session
-session = get_active_session()
-print("User:", session.get_current_user())
-print("Role:", session.get_current_role())
-print("Database:", session.get_current_database())
-print("Schema:", session.get_current_schema())
-```
+   ```python
+   from snowflake.snowpark.context import get_active_session
+   session = get_active_session()
+   print("User:", session.get_current_user())
+   print("Role:", session.get_current_role())
+   print("Database:", session.get_current_database())
+   print("Schema:", session.get_current_schema())
+   ```
 
 Click the ▶ button to execute the cell.
 
-You should see output confirming your active role, database, and schema.
+You should see output confirming your UserID, active role, database, and schema.
 
 #### Why This Matters
 
@@ -92,36 +81,32 @@ The `get_active_session()` function gives us access to the notebook's current Sn
 
 ---
 
-## Step 5 – Convert Cell 2 to SQL
-
-1. Change **Cell 2** type to **SQL**.
+## Step 5 - Add SQL cell
+1. Click `+ SQL` to add a new SQL cell.
 2. Rename the cell to:
 
    `sql_example`
 
-3. Replace the contents with:
+3. Add the following SQL statement:
 
-```sql
-SELECT *
-FROM IRIS_10005270
-WHERE SEPAL_LENGTH > 6
-AND PETAL_WIDTH BETWEEN 1.5 AND 2.5
-ORDER BY SEPAL_LENGTH DESC
-LIMIT 5;
-```
+   ```sql
+   SELECT *
+   FROM IRIS_10005270
+   WHERE SEPAL_LENGTH > 6
+   AND PETAL_WIDTH BETWEEN 1.5 AND 2.5
+   ORDER BY SEPAL_LENGTH DESC
+   LIMIT 5;
+   ```
 
 Run the cell ▶ and observe the filtered results.
 
 ---
 
-## Step 6 – Convert Cell 3 to Python
+## Step 6 – Add Python cell
 
-1. Change **Cell 3** type to **Python**.
-2. Rename the cell to:
-
-   `python_example`
-
-3. Replace the contents with:
+1. In `Add Name...` type **python_example**
+2. Click **+ Python** to add a new cell. 
+3. Add the following python script to the cell:
 
 ```python
 df = session.sql("""
