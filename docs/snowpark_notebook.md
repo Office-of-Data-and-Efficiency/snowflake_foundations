@@ -30,7 +30,7 @@ All within the same interface.
 
 ---
 
-## Step 1 – Navigate to Notebooks
+## Step 1 – Open a Snowpark Notebook
 
 1. Hover over **Projects** in the navigation menu.  
 2. Click **Workspaces**.
@@ -43,23 +43,22 @@ All within the same interface.
 2. Leave the service name as is and click **Create and connect**
 
 ## Step 3 - Set the context for the notebook
-1. In Cell 1 change the type of cell from **PY** to **SQL** and type the following:
+1. In Cell 1 in `Add Name...` type **Set Session Context**
+2. Change the type of cell from **PY** to **SQL** and type the following:
    ```sql
    USE ROLE DAS_SFK_IOP_TRAIN_APPLAB_USERS;
    USE DATABASE IOP_APP_LAB_DB;
    USE SCHEMA IRIS;
    USE WAREHOUSE AD_HOC_WH_TRAIN;
    ```
-
-2. In `Add Name...` type **Set Session Context**
 3. Click the ▶ button to execute the cell.
 
 ---
 
 ## Step 4 – Add Python cell
 
-1. In `Add Name...` type **Get Session Context**
-2. Click **+ Python** to add a new cell
+1. Click **+ Python** to add a new cell
+2. In `Add Name...` type **Get Session Context**
 3. Modify **Cell 2** to the following:
 
    ```python
@@ -75,7 +74,7 @@ Click the ▶ button to execute the cell.
 
 You should see output confirming your UserID, active role, database, and schema.
 
-#### Why This Matters
+### Why This Matters
 
 The `get_active_session()` function gives us access to the notebook's current Snowflake session context because if something fails due to permissions, checking these values should be the first step in debugging the issue.
 
@@ -83,10 +82,7 @@ The `get_active_session()` function gives us access to the notebook's current Sn
 
 ## Step 5 - Add SQL cell
 1. Click `+ SQL` to add a new SQL cell.
-2. Rename the cell to:
-
-   `sql_example`
-
+2. In `Add Name...` type **sql_example**
 3. Add the following SQL statement:
 
    ```sql
@@ -104,8 +100,8 @@ Run the cell ▶ and observe the filtered results.
 
 ## Step 6 – Add Python cell
 
-1. In `Add Name...` type **python_example**
-2. Click **+ Python** to add a new cell. 
+1. Click **+ Python** to add a new cell.  
+2. In `Add Name...` type **python_example**
 3. Add the following python script to the cell:
 
 ```python
