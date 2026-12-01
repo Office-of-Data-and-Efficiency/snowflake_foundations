@@ -20,45 +20,70 @@ In this final hands-on lab, participants will:
 
 ---
 
-# Part 1 – Creating the notebook and setting session context and variables
+# Part 1 – Creating Snowpark Notebook and installing Faker package
 
-## Step 1: Open a Snowpark Notebook
+## Step 1: Create a Snowpark Notebook
 
-- Navigate to **Notebooks** in Snowsight
-- Click **+ Notebook**
-- Rename the notebook **FAKER_SOUID** ← Enter your SOUID here
-- Select the following:
+1. Hover over **Projects** in the navigation menu.  
+2. Click **Workspaces**.
+3. Click **+ Add New**
+4. Click **Notebook**
+5. Name the file `FAKER_<YOUR_SOUID>_NOTEBOOK.ipynb`
 
-   - **Database:** `IOP_APP_LAB`
-   - **Schema:** `FAKER`
-   - **Runtime version:** `Snowflake Warehouse Runtime 2.0`
-   - **Query Warehouse:** `AD_HOC_WH_TRAIN`
-   - **Notebook Warehouse:** `AD_HOC_WH_TRAIN`
+## Step 2 – Start the Notebook Session
+1. Click **Connect**
 
-- Click **Create**
-- Click **Packages** at the top
-- Enter `faker` in **Find Packages** and select it
-- Click **Save**
+2. Leave the service name as is and click **Create and connect**
+
+## Step 3 - Update respositories
+1. Once connected click on the dropdown arrow beside **Connected** 
+    <br/><img src= "assets/connected_drop_down.png" width ="100">
+2. Hover over the **Connected service** name and click on the pencil icon to edit the connection
+    <br/><img src= "assets/add_library.png" width ="400">
+3. Under **Artifcat repositories** click the drop down and choose `SNOWFLAKE.SNOWPARK.PYPI_SHARED_REPOSITORY`
+4. Click **Save and Restart**
+
+## Step 4 - Install Faker
+1. In cell 1 which should be Python type the following 
+    ``` python
+    pip install Faker
+    ```
+2. Click the ▶ button to execute the cell.
+3. Once the package is downloaded a message like below should appear
+    ```
+    Looking in indexes: https://1wtauthtoken:****@ohiodw-dasioptrain1.registry-local.snowflakecomputing.com/artifactRepository/v1/python/_/snowflake/snowpark/pypi_shared_repository/simple
+    Collecting Faker
+    Downloading faker-40.63.0-py3-none-any.whl (2.1 MB)
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 407.1 MB/s  0:00:00
+    Installing collected packages: Faker
+    Successfully installed Faker-40.63.0
+    Note: you may need to restart the kernel to use updated packages.
+    ```
+
 
 ---
+# Part 2 - Create Snowpark Notebook and Create Synthetic Data with Faker
+## Step 1: Set Snowpark Session Context
 
-## Step 2: Set Snowpark Session Context
+1. Delete `pip install Faker` and Enter the following Python code into cell 1, rename cell 1 `Session_Context`, and click ▶.
 
-Enter the following Python code into cell 1, rename cell 1 `Session_Context`, and click ▶.
+    ```python
+    from snowflake.snowpark.context import get_active_session
+    session = get_active_session()
 
-```python
-from snowflake.snowpark.context import get_active_session
-session = get_active_session()
+    # Set Context
+    session.use_database("IOP_APP_LAB_DB")
+    session.use_schema("FAKER")
+    session.use_role("DAS_SFK_IOP_TRAIN_APPLAB_USERS")
 
-# Review our context. This is a good habit!
-print("User:", session.get_current_user())
-print("Role:", session.get_current_role())
-print("Database:", session.get_current_database())
-print("Schema:", session.get_current_schema())
-```
+    # Review our context. This is a good habit!
+    print("User:", session.get_current_user())
+    print("Role:", session.get_current_role())
+    print("Database:", session.get_current_database())
+    print("Schema:", session.get_current_schema())
+    ```
 
-Confirming your session context is a best practice.  
-In real-world environments, writing to the wrong database or schema can have serious consequences.
+2. Confirming your session context is a best practice.  In real-world environments, writing to the wrong database or schema can have serious consequences.
 
 ---
 
@@ -80,11 +105,8 @@ print("Table will be created as:", TABLE_NAME)
 
 Each participant will now generate their own uniquely named table.
 
----
 
-# Part 2 – Generate Synthetic Customer Data
-
-## Step 4: Create Synthetic Data with Faker
+## Step 4: 
 ### Visit <a href="https://faker.readthedocs.io/en/master/index.html" target="_blank">Faker Documentation</a> for more info.
 
 
