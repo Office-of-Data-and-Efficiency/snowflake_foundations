@@ -57,3 +57,7 @@ In this lab, you will:
 
 This demonstrates how Snowflake and Snowsight work together to support modern data workflows in a single, integrated environment.
 
+---
+
+**Next:** [Module 2 - Snowsight Interface Overview →](snowsight.md)
+

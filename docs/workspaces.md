@@ -71,3 +71,7 @@ It is made up of 4 areas:
 - `All Files` shows your full query history.
 - Filter results by file or execution.
 - Toggle using the `Query History icon` in the bottom toolbar.
+
+---
+
+**Next:** [Module 5 - Loading Data →](load_data.md)

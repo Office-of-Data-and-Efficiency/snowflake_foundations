@@ -35,12 +35,12 @@ In this final hands-on lab, participants will:
 
 2. Leave the service name as is and click **Create and connect**
 
-## Step 3 - Update respositories
+## Step 3 - Update repositories
 1. Once connected click on the dropdown arrow beside **Connected** 
     <br/><img src= "assets/connected_drop_down.png" width ="100">
 2. Hover over the **Connected service** name and click on the pencil icon to edit the connection
     <br/><img src= "assets/add_library.png" width ="400">
-3. Under **Artifcat repositories** click the drop down and choose `SNOWFLAKE.SNOWPARK.PYPI_SHARED_REPOSITORY`
+3. Under **Artifact repositories** click the drop down and choose `SNOWFLAKE.SNOWPARK.PYPI_SHARED_REPOSITORY`
 4. Click **Save and Restart**
 
 ## Step 4 - Install Faker
@@ -87,7 +87,7 @@ In this final hands-on lab, participants will:
 
 ---
 
-## Step 3 – Defining Variables
+## Step 2 – Defining Variables
 
 Enter the following Python code into cell 2, rename cell 2 `Table_Variables`, and click ▶.
 
@@ -106,7 +106,7 @@ print("Table will be created as:", TABLE_NAME)
 Each participant will now generate their own uniquely named table.
 
 
-## Step 4: 
+## Step 3: 
 ### Visit <a href="https://faker.readthedocs.io/en/master/index.html" target="_blank">Faker Documentation</a> for more info.
 
 
@@ -156,22 +156,22 @@ You now have a synthetic dataset stored in a pandas DataFrame.
 
 # Part 3 – Writing Data to Snowflake
 
-## Step 5: Write Data to a New Snowflake Table
+## Step 4: Write Data to a New Snowflake Table
 
 Click **+ Python** at the end of the `Synthetic_Data` cell and insert the following Python code. Rename this cell `WriteToSnowflake` and click ▶.
 
 ```python
-# Because we set our session context in Step 2,
+# Because we set our session context in Step 1,
 # we can continue to use this session to write the pandas DataFrame into Snowflake.
 
 session.write_pandas(
-    df,  # This is the synthetic data created in Step 4
-    table_name=TABLE_NAME,  # This table name was defined in Step 3
+    df,  # This is the synthetic data created in Step 3
+    table_name=TABLE_NAME,  # This table name was defined in Step 2
     auto_create_table=True,  # Creates the table if it doesn't exist
     overwrite=True  # Overwrites the table if it already exists
 )
 
-print(f"Table {TABLE_NAME} created successfully.")  # This should match what we printed in Step 3
+print(f"Table {TABLE_NAME} created successfully.")  # This should match what we printed in Step 2
 ```
 
 At this point, your synthetic dataset now exists inside Snowflake.
@@ -182,7 +182,7 @@ You have just moved data from Python into a cloud-native data platform using Sno
 
 # Part 4 – Validation
 
-## Step 6: Switch to a SQL Cell and Preview Your Data
+## Step 5: Switch to a SQL Cell and Preview Your Data
 
 Click **+ SQL** at the end of the `WriteToSnowflake` cell and insert the following SQL. Click ▶ to confirm there are 200 records.
 
@@ -201,6 +201,27 @@ This confirms your data was successfully written to Snowflake.
 
 ---
 
+## Optional – Clean Up Your Lab Objects
+
+To keep the shared `IOP_APP_LAB_DB` database tidy for future classes, you can drop the objects you created during this lab. This step is optional — check with your instructor if your tables should be kept for reference.
+
+Run the following in a SQL cell or worksheet, replacing `<YOUR_SOUID>` with your SOUID:
+
+```sql
+USE ROLE DAS_SFK_IOP_TRAIN_APPLAB_USERS;
+USE DATABASE IOP_APP_LAB_DB;
+
+USE SCHEMA IRIS;
+DROP TABLE IF EXISTS IRIS_<YOUR_SOUID>;
+
+USE SCHEMA FAKER;
+DROP TABLE IF EXISTS CUSTOMER_ADDRESSES_<YOUR_SOUID>;
+```
+
+> You can also delete the notebooks you created (`IRIS_<YOUR_SOUID>_NOTEBOOK` and `FAKER_<YOUR_SOUID>_NOTEBOOK`) from **Projects → Workspaces** if you no longer need them.
+
+---
+
 
 ## What Did We Just Accomplish?
 
@@ -216,3 +237,7 @@ Conceptually, you completed an end-to-end data workflow:
 - Used Snowpark to push a pandas DataFrame directly into Snowflake
 - Automatically created a relational table
 - Queried and validated the dataset using SQL
+
+---
+
+**Next:** [Troubleshooting & FAQ →](troubleshooting.md)

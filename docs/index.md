@@ -36,7 +36,7 @@ By the end of this lab, participants will be able to:
 
 - Active Snowflake account access  
 - Assigned training role  
-- Access to the `IOP_APP_LAB` database
+- Access to the `IOP_APP_LAB_DB` database
 - State Network VPN Access  
 
 ---
@@ -51,6 +51,7 @@ By the end of this lab, participants will be able to:
 6. [SQL Worksheet](sql_worksheet.md)  
 7. [Snowpark Notebooks](snowpark_notebook.md)  
 8. [Final App Lab](final_app_lab.md)
+9. [Troubleshooting & FAQ](troubleshooting.md) *(optional reference)*
 
 ---
 

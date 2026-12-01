@@ -195,3 +195,7 @@ This demonstrates:
 - Built-in visualization capabilities  
 - No external BI tool required  
 - Interactive UI exploration  
+
+---
+
+**Next:** [Module 7 - Snowpark Notebooks →](snowpark_notebook.md)

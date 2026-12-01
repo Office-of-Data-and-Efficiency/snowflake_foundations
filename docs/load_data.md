@@ -61,7 +61,7 @@ If no schema is identified complete the following steps.
 - Leave `Select or create a table` set to `Create new table`.
     - Set the table name to: `IRIS_<YOUR_SOUID>`
     - Example `IRIS_12345678`
-    - Replace `<YOUR_SOUID>` with your actual SOUID. Do not include the angle brackets.
+    - Replace `<YOUR_SOUID>` with your actual SOUID (State of Ohio User ID). Do not include the angle brackets.
 - Click `Next`
 
 ## Step 6 - Edit the Schema
@@ -71,6 +71,10 @@ If no schema is identified complete the following steps.
 - Click `Load` after reviewing.
 - A `Successfully Loaded Data` message should display.  Click `View table details`.
 - This page has many ways to interact with your new table.  Take a few moments to explore
+
+---
+
+**Next:** [Module 6 - SQL Worksheet →](sql_worksheet.md)
 
 
 

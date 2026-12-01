@@ -14,7 +14,7 @@ It is made up of 6 areas:
 
 1. [Navigation Menu](#1-navigation-menu) 
 2. [Search](#2-search) 
-3. [Cortext](#3-cortext)
+3. [Cortex](#3-cortex)
 4. [Quick Actions](#4-quick-actions) 
 5. [Recently Viewed](#5-recently-viewed) 
 6. [Account Settings](#6-account-settings)
@@ -95,7 +95,7 @@ The Search feature enables rapid discovery of data products and database objects
 
 ---
 
-## 3. Cortext
+## 3. Cortex
 
 Cortex Code provides an agentic experience across several functional areas within Snowsight. It is designed to assist data analysts, engineers, and administrators with tasks such as SQL development, data exploration, and account management
 
@@ -135,3 +135,7 @@ Account Settings allow you to configure your personal Snowsight experience.
 - **Theme** – Light, Dark, or System  
 - **Language** – Display language for Snowsight  
 - **Default Role & Warehouse** – Sets the default session context when opening worksheets and dashboards  
+
+---
+
+**Next:** [Module 3 - Environment Setup →](environment_setup.md)

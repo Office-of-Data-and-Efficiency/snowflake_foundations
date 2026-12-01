@@ -87,7 +87,7 @@ The `get_active_session()` function gives us access to the notebook's current Sn
 
    ```sql
    SELECT *
-   FROM IRIS_10005270
+   FROM IRIS_<YOUR_SOUID>
    WHERE SEPAL_LENGTH > 6
    AND PETAL_WIDTH BETWEEN 1.5 AND 2.5
    ORDER BY SEPAL_LENGTH DESC
@@ -107,7 +107,7 @@ Run the cell ▶ and observe the filtered results.
 ```python
 df = session.sql("""
     SELECT *
-    FROM IRIS_10005270
+    FROM IRIS_<YOUR_SOUID>
     WHERE PETAL_LENGTH > 1.4
     ORDER BY PETAL_LENGTH DESC
     LIMIT 5
@@ -123,7 +123,7 @@ Run the cell ▶
 We create a DataFrame by running a SQL query:
 
 - `SELECT *` → Select all columns  
-- `FROM IRIS_10005270` → Use the Iris dataset table  
+- `FROM IRIS_<YOUR_SOUID>` → Use the Iris dataset table  
 - `WHERE PETAL_LENGTH > 1.4` → Filter rows based on a condition  
 - `ORDER BY PETAL_LENGTH DESC` → Sort from largest to smallest  
 - `LIMIT 5` → Return only 5 rows  
@@ -152,4 +152,8 @@ Snowpark allows us to:
 - SQL is executed inside Python  
 - Snowpark returns results as a DataFrame  
 - Output is displayed directly in the notebook  
+
+---
+
+**Next:** [Module 8 - Final App Lab →](final_app_lab.md)
 
