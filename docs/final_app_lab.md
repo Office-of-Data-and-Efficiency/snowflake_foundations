@@ -200,29 +200,6 @@ You should see a result of:
 This confirms your data was successfully written to Snowflake.
 
 ---
-
-## Optional – Clean Up Your Lab Objects
-
-To keep the shared `IOP_APP_LAB_DB` database tidy for future classes, you can drop the objects you created during this lab. This step is optional — check with your instructor if your tables should be kept for reference.
-
-Run the following in a SQL cell or worksheet, replacing `<YOUR_SOUID>` with your SOUID:
-
-```sql
-USE ROLE DAS_SFK_IOP_TRAIN_APPLAB_USERS;
-USE DATABASE IOP_APP_LAB_DB;
-
-USE SCHEMA IRIS;
-DROP TABLE IF EXISTS IRIS_<YOUR_SOUID>;
-
-USE SCHEMA FAKER;
-DROP TABLE IF EXISTS CUSTOMER_ADDRESSES_<YOUR_SOUID>;
-```
-
-> You can also delete the notebooks you created (`IRIS_<YOUR_SOUID>_NOTEBOOK` and `FAKER_<YOUR_SOUID>_NOTEBOOK`) from **Projects → Workspaces** if you no longer need them.
-
----
-
-
 ## What Did We Just Accomplish?
 
 Let’s step back and look at what this lab demonstrated.
